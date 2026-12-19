@@ -1,26 +1,29 @@
 name: "Set Issue Label and Assignee"
 on:
- issues:
+  issues:
     types: [opened, edited]
- pull_request:
+  pull_request:
     types: [opened, edited]
- pull_request_target:
-    types: [opened, edited]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: Naturalclar/issue-action@v2.0.2
+      - uses: Naturalclar/issue-action@dc881db370e1faa4bcc32ad5d3fadb6d905d8700 # v2.0.2
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
           title-or-body: 'title'
           parameters: >
-           [
-           {"keywords":["chore", "refactor"], "labels": ["chore", "patch"]},
-           {"keywords":["docs", "documentation"], "labels": ["docs", "patch"]},
-           {"keywords":["bug", "fix"], "labels": ["bug", "patch"]},
-           {"keywords":["translation", "i18n"], "labels": ["translation", "patch"]},
-           {"keywords":["feat"], "labels": ["enhancement", "minor"]},
-           {"keywords":["breaking", "BREAKING CHANGE"], "labels": ["major"]}
-           ]
+            [
+            {"keywords":["chore", "refactor"], "labels": ["chore", "patch"]},
+            {"keywords":["docs", "documentation"], "labels": ["docs", "patch"]},
+            {"keywords":["bug", "fix"], "labels": ["bug", "patch"]},
+            {"keywords":["translation", "i18n"], "labels": ["translation", "patch"]},
+            {"keywords":["feat"], "labels": ["enhancement", "minor"]},
+            {"keywords":["breaking", "BREAKING CHANGE"], "labels": ["major"]}
+            ]
